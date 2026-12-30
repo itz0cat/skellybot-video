@@ -18,6 +18,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate calm BGM & UI SFX soundtrack
+        run: python3 scripts/generate-audio.py
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 

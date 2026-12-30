@@ -3,8 +3,10 @@ import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadJetBrains } from "@remotion/google-fonts/JetBrainsMono";
 import {
   AbsoluteFill,
+  Audio,
   interpolate,
   spring,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -36,18 +38,18 @@ export const meta = {
 const SCREEN_CAP = [
   { start: 210, end: 640, kicker: "Bots dashboard", title: "One tap. All bots live." },
   { start: 640, end: 1060, kicker: "Live console", title: "Real-time logs & commands." },
-  { start: 1060, end: 1470, kicker: "Macros & config", title: "Tune every delay on mobile." },
+  { start: 1060, end: 1470, kicker: "Macros & config", title: "Tune delays & tap save." },
 ];
 
 export default function SkellyBotShowcase() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // ---- Subtle ambient background drift (no static flatness, no neon slop) ----
+  // ---- Subtle ambient background drift ----
   const glowDriftX = Math.sin(frame * 0.012) * 80;
   const glowDriftY = Math.cos(frame * 0.009) * 60;
 
-  // ---- Beat 1: Hook (0–230f, smoothly fades/lifts out as phone rises) ----
+  // ---- Beat 1: Hook (0–230f) ----
   const hookLogo = spring({ fps, frame: Math.max(0, frame - 6), config: SPRING_SMOOTH });
   const hookWords = ["Bones", "stack", "while", "you", "sleep."];
   const hookSub = spring({ fps, frame: Math.max(0, frame - 68), config: SPRING_SMOOTH });
@@ -96,7 +98,8 @@ export default function SkellyBotShowcase() {
   const outroLogo = spring({ fps, frame: Math.max(0, frame - 1475), config: SPRING_SMOOTH });
   const outroTitle = spring({ fps, frame: Math.max(0, frame - 1495), config: SPRING_SMOOTH });
   const outroTag = spring({ fps, frame: Math.max(0, frame - 1518), config: SPRING_SMOOTH });
-  const outroPill = spring({ fps, frame: Math.max(0, frame - 1545), config: SPRING_SNAPPY });
+  const outroCta = spring({ fps, frame: Math.max(0, frame - 1545), config: SPRING_SNAPPY });
+  const outroSub = spring({ fps, frame: Math.max(0, frame - 1572), config: SPRING_SMOOTH });
 
   return (
     <AbsoluteFill
@@ -107,6 +110,9 @@ export default function SkellyBotShowcase() {
         overflow: "hidden",
       }}
     >
+      {/* Calm copyright-free BGM + synced UI SFX */}
+      <Audio src={staticFile("audio/soundtrack.wav")} />
+
       {/* Subtle drifting ambient tint */}
       <div
         style={{
@@ -122,8 +128,7 @@ export default function SkellyBotShowcase() {
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage:
-            "radial-gradient(rgba(148,163,184,0.08) 1.5px, transparent 1.5px)",
+          backgroundImage: "radial-gradient(rgba(148,163,184,0.08) 1.5px, transparent 1.5px)",
           backgroundSize: "40px 40px",
           opacity: 0.65,
           pointerEvents: "none",
@@ -329,7 +334,7 @@ export default function SkellyBotShowcase() {
                 </div>
               )}
 
-              {/* Screen 3: Config */}
+              {/* Screen 3: Config (fuller + taps Save & Apply) */}
               {configOpacity > 0.01 && (
                 <div
                   style={{
@@ -340,24 +345,27 @@ export default function SkellyBotShowcase() {
                     filter: configBlur > 0.2 ? `blur(${configBlur}px)` : undefined,
                   }}
                 >
-                  <ConfigScreen frame={Math.max(0, frame - 1055)} />
+                  <ConfigScreen frame={Math.max(0, frame - 1055)} saveTapAt={257} />
                 </div>
               )}
 
-              {/* Tap Ripples mapped precisely inside phone screen coordinates */}
+              {/* Tap Ripples mapped inside phone screen viewport */}
               <TapRipple at={335} x={372} y={54} color={COLORS.ok} />
               <TapRipple at={629} x={190} y={1020} color={COLORS.a} />
               <TapRipple at={833} x={496} y={916} color={COLORS.a} />
               <TapRipple at={1049} x={294} y={1020} color={COLORS.a} />
-              <TapRipple at={1167} x={494} y={100} color={COLORS.a} />
-              <TapRipple at={1213} x={494} y={166} color={COLORS.a} />
-              <TapRipple at={1259} x={494} y={232} color={COLORS.a} />
+              {/* Config toggles */}
+              <TapRipple at={1152} x={488} y={88} color={COLORS.a} />
+              <TapRipple at={1198} x={488} y={146} color={COLORS.a} />
+              <TapRipple at={1244} x={488} y={204} color={COLORS.a} />
+              {/* Save & Apply Config button */}
+              <TapRipple at={1312} x={285} y={718} color={COLORS.ok} size={132} />
             </PhoneFrame>
           </div>
         </AbsoluteFill>
       )}
 
-      {/* ================= BEAT 5: OUTRO LOCKUP ================= */}
+      {/* ================= BEAT 5: OUTRO LOCKUP + CTA ================= */}
       {frame >= 1465 && (
         <AbsoluteFill
           style={{
@@ -402,7 +410,7 @@ export default function SkellyBotShowcase() {
 
           <p
             style={{
-              margin: "24px 0 46px",
+              margin: "24px 0 42px",
               fontSize: 38,
               fontWeight: 500,
               color: COLORS.mu,
@@ -419,27 +427,31 @@ export default function SkellyBotShowcase() {
               display: "inline-flex",
               alignItems: "center",
               gap: 14,
-              padding: "18px 34px",
+              padding: "20px 36px",
               borderRadius: 99,
-              background: COLORS.s,
-              border: `2px solid ${COLORS.a}`,
-              color: COLORS.t,
-              fontSize: 26,
-              fontWeight: 700,
-              opacity: interpolate(outroPill, [0, 1], [0, 1]),
-              transform: `scale(${0.86 + outroPill * 0.14})`,
-              boxShadow: "0 12px 34px rgba(100, 149, 237, 0.25)",
+              background: COLORS.a,
+              color: "#ffffff",
+              fontSize: 28,
+              fontWeight: 800,
+              opacity: interpolate(outroCta, [0, 1], [0, 1]),
+              transform: `scale(${0.86 + outroCta * 0.14})`,
+              boxShadow: "0 14px 36px rgba(100, 149, 237, 0.32)",
             }}
           >
-            <span
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: "50%",
-                background: COLORS.ok,
-              }}
-            />
-            <span>Android · 24/7 AFK</span>
+            <span>Link in bio or comments to download</span>
+          </div>
+
+          <div
+            style={{
+              marginTop: 26,
+              fontSize: 24,
+              fontWeight: 600,
+              color: COLORS.mu,
+              opacity: interpolate(outroSub, [0, 1], [0, 1]),
+              transform: `translateY(${(1 - outroSub) * 16}px)`,
+            }}
+          >
+            Android · 24/7 AFK
           </div>
         </AbsoluteFill>
       )}
