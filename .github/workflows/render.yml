@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition to render (skellybot-desktop or skellybot-showcase)"
+        required: false
+        default: "skellybot-desktop"
 
 jobs:
   render:
@@ -23,8 +28,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate calm BGM & UI SFX soundtrack
-        run: python3 scripts/generate-audio.py
+      - name: Generate calm BGM & UI SFX soundtracks
+        run: |
+          python3 scripts/generate-audio.py
+          python3 scripts/generate-desktop-audio.py
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -35,10 +42,11 @@ jobs:
       - name: List Remotion compositions
         run: npx remotion compositions src/index.ts
 
-      - name: Render 1080x1920 60fps MP4
+      - name: Render 1080p 60fps Desktop MP4
         run: |
+          COMP="${{ github.event.inputs.composition || 'skellybot-desktop' }}"
           mkdir -p out
-          npx remotion render src/index.ts skellybot-showcase out/skellybot-showcase.mp4 \
+          npx remotion render src/index.ts "$COMP" "out/${COMP}.mp4" \
             --codec=h264 \
             --pixel-format=yuv420p \
             --concurrency=2
@@ -46,6 +54,6 @@ jobs:
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
-          name: skellybot-showcase-mp4
-          path: out/skellybot-showcase.mp4
+          name: skellybot-desktop-mp4
+          path: out/*.mp4
           retention-days: 30
