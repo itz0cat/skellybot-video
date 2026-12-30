@@ -1,0 +1,24 @@
+{
+  "name": "skellybot-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-only vertical showcase video for SkellyBot (1080x1920 @ 60fps, 30s)",
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render skellybot-showcase out/skellybot-showcase.mp4 --codec=h264 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "@remotion/google-fonts": "4.0.290",
+    "@remotion/transitions": "4.0.290",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.290"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
