@@ -16,7 +16,4 @@ const withRemocnAlias = <C extends { resolve?: object }>(config: C): C => ({
   },
 });
 
-if (typeof Config.overrideBundlerConfig === "function") {
-  Config.overrideBundlerConfig(withRemocnAlias);
-}
 Config.overrideWebpackConfig(withRemocnAlias);
