@@ -126,40 +126,45 @@ def sfx_whoosh(frame: float, dur: float = 0.36, gain: float = 0.10, pan_dir: flo
 for idx, f in enumerate([16, 26, 36]):
     sfx_pop(f, 380.0 + idx * 45.0, 560.0 + idx * 55.0, gain=0.07)
 
-# Step 1: Download APK
-sfx_whoosh(232, dur=0.4, gain=0.11, pan_dir=0.4)
-sfx_tap(470, gain=0.28, pitch=0.98)
-sfx_chime(690, freq=659.25, gain=0.09, dur=0.42)
+# Step 1: Home -> Chrome -> Download APK
+sfx_whoosh(215, dur=0.4, gain=0.11, pan_dir=0.4)
+sfx_tap(300, gain=0.26, pitch=1.06)       # Chrome icon on home screen
+sfx_whoosh(330, dur=0.34, gain=0.10, pan_dir=1.0)
+sfx_tap(470, gain=0.28, pitch=0.98)       # Download APK
+sfx_chime(700, freq=659.25, gain=0.09, dur=0.42)  # Download complete
 
-# Step 2: Open from notification
-sfx_whoosh(755, dur=0.35, gain=0.10, pan_dir=1.0)
-sfx_tap(960, gain=0.26, pitch=1.06)
+# Step 2: Downloads -> tap APK
+sfx_whoosh(760, dur=0.35, gain=0.10, pan_dir=1.0)
+sfx_tap(950, gain=0.26, pitch=1.06)       # APK row in Downloads
 
-# Step 3: Allow from this source
-sfx_whoosh(1145, dur=0.35, gain=0.10, pan_dir=1.0)
-sfx_tap(1410, gain=0.25, pitch=1.10)
-sfx_pop(1413, 460.0, 720.0, gain=0.15)
+# Step 3: Security dialog -> Settings -> Allow toggle
+sfx_whoosh(1150, dur=0.35, gain=0.10, pan_dir=1.0)
+sfx_tap(1330, gain=0.25, pitch=1.02)      # SETTINGS button on dialog
+sfx_tap(1410, gain=0.25, pitch=1.10)      # Allow from this source toggle
+sfx_pop(1415, 460.0, 720.0, gain=0.15)
 
-# Step 4: Install & Open
-sfx_whoosh(1675, dur=0.35, gain=0.10, pan_dir=1.0)
-sfx_tap(1830, gain=0.28, pitch=0.95)
-sfx_chime(2010, freq=523.25, gain=0.09, dur=0.38)
-sfx_chime(2018, freq=659.25, gain=0.09, dur=0.45)
-sfx_tap(2100, gain=0.27, pitch=1.04)
+# Step 4: Install -> App installed -> Open -> Drawer -> SkellyBot icon
+sfx_whoosh(1680, dur=0.35, gain=0.10, pan_dir=1.0)
+sfx_tap(1830, gain=0.28, pitch=0.95)      # INSTALL
+sfx_chime(1980, freq=523.25, gain=0.09, dur=0.38)  # App installed
+sfx_chime(1988, freq=659.25, gain=0.09, dur=0.45)
+sfx_tap(2060, gain=0.27, pitch=1.04)      # OPEN
+sfx_whoosh(2110, dur=0.34, gain=0.10, pan_dir=1.0)
+sfx_tap(2200, gain=0.26, pitch=1.08)      # SkellyBot icon in app drawer
 
-# Step 5: License tab -> Free 7-Day Trial -> Terms agree -> Accept & Continue
-sfx_whoosh(2195, dur=0.38, gain=0.11, pan_dir=1.0)
-sfx_tap(2340, gain=0.25, pitch=1.08)
-sfx_tap(2515, gain=0.28, pitch=0.98)
-sfx_tap(2645, gain=0.24, pitch=1.12)
-sfx_pop(2648, 480.0, 740.0, gain=0.14)
-sfx_tap(2755, gain=0.30, pitch=0.92)
-sfx_chime(2766, freq=523.25, gain=0.11, dur=0.55)
-sfx_chime(2774, freq=659.25, gain=0.11, dur=0.60)
-sfx_chime(2782, freq=783.99, gain=0.12, dur=0.72)
+# Step 5: Bots -> License -> Free 7-Day Trial -> Terms agree -> Accept & Continue
+sfx_whoosh(2240, dur=0.34, gain=0.10, pan_dir=1.0)
+sfx_tap(2340, gain=0.25, pitch=1.08)      # License tab
+sfx_tap(2515, gain=0.28, pitch=0.98)      # Free 7-Day Trial
+sfx_tap(2645, gain=0.24, pitch=1.12)      # Agree checkbox/toggle
+sfx_pop(2650, 480.0, 740.0, gain=0.14)
+sfx_tap(2755, gain=0.30, pitch=0.92)      # Accept & Continue
+sfx_chime(2765, freq=523.25, gain=0.11, dur=0.55)
+sfx_chime(2773, freq=659.25, gain=0.11, dur=0.60)
+sfx_chime(2781, freq=783.99, gain=0.12, dur=0.72)
 
 # Outro
-sfx_whoosh(2880, dur=0.48, gain=0.12, pan_dir=-0.4)
+sfx_whoosh(2890, dur=0.48, gain=0.12, pan_dir=-0.4)
 sfx_chime(2940, freq=523.25, gain=0.11, dur=1.0)
 sfx_chime(2954, freq=783.99, gain=0.10, dur=1.15)
 
